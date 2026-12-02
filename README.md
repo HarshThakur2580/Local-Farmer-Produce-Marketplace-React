@@ -1,16 +1,44 @@
-# React + Vite
+<p align="center">
+  <img src="./public/images/readme-banner.jpg" alt="Connecting Families & Farmers — Know Your Food, Know Your Farmer" width="100%" />
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Farm Fresh Market — React + Vite Frontend
 
-Currently, two official plugins are available:
+A pure **React 19 + Vite + React Router (`react-router-dom`) + Tailwind CSS** version of the Local Farmer Product Marketplace, structured with a standard `src/` directory (`src/main.jsx`, `src/App.jsx`, `src/pages/`, `src/components/`, `src/context/`, `src/hooks/`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- **Build Tool**: Vite 6 (`vite.config.js`)
+- **UI Library**: React 19
+- **Routing**: React Router v7 (`BrowserRouter`, `Routes`, `Route`, `Outlet`, `Link`, `useNavigate`, `useParams`, `useLocation`)
+- **State Management**: React Context API (`AuthContext`, `CartContext`, `AdminAuthContext`, `AdminContext`) + custom `useLocalStorage` hook
+- **Styling**: Tailwind CSS 3
 
-## React Compiler
+## Folder Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+React-Vite-Project/
+├── index.html
+├── vite.config.js           # Includes /api proxy -> http://localhost:3000
+├── package.json
+└── src/
+    ├── main.jsx             # Root render + BrowserRouter + Context Providers
+    ├── App.jsx              # Client-side route table (public + nested /admin/*)
+    ├── index.css            # Tailwind CSS + custom theme tokens
+    ├── components/          # Reusable UI components (Navbar, ProductCard, DeliveryTimeline, ContactFarmerModal, EditProductModal, etc.)
+    ├── context/             # Global React Context providers
+    ├── hooks/               # Custom React hooks
+    └── pages/               # Marketplace & Admin page components
+```
 
-## Expanding the Oxlint configuration
+## How to Run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Make sure the backend API server (`NextJS-Project`) is running on `http://localhost:3000` (so Vite's `/api` proxy connects live to MongoDB, ImageKit.io, and Razorpay).
+3. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:5173](http://localhost:5173) in your browser.

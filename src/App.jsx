@@ -7,8 +7,7 @@ import FarmersPage from '@/pages/FarmersPage.jsx';
 import NewFarmerPage from '@/pages/NewFarmerPage.jsx';
 import FarmerDetailPage from '@/pages/FarmerDetailPage.jsx';
 import CartPage from '@/pages/CartPage.jsx';
-import LoginPage from '@/pages/LoginPage.jsx';
-import RegisterPage from '@/pages/RegisterPage.jsx';
+import AuthGlassLayout from '@/components/AuthGlassLayout.jsx';
 import AdminLayout from '@/pages/admin/AdminLayout.jsx';
 import AdminDashboardPage from '@/pages/admin/AdminDashboardPage.jsx';
 import AdminApprovalsPage from '@/pages/admin/AdminApprovalsPage.jsx';
@@ -35,8 +34,10 @@ export default function App() {
       <Route path="/farmers/new" element={<NewFarmerPage />} />
       <Route path="/farmers/:id" element={<FarmerDetailPage />} />
       <Route path="/cart" element={<CartPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<AuthGlassLayout />}>
+        <Route path="/login" element={null} />
+        <Route path="/register" element={null} />
+      </Route>
 
       {/* Nested Super Admin Console Routes */}
       <Route path="/admin" element={<AdminLayout />}>

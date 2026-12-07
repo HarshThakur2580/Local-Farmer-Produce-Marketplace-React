@@ -4,6 +4,7 @@ import PageWrapper from '@/components/PageWrapper';
 import ProductCard from '@/components/ProductCard';
 import ContactFarmerModal from '@/components/ContactFarmerModal';
 import Icon from '@/components/Icon';
+import Loader from '@/components/Loader';
 
 export default function FarmerProfilePage() {
   const { id } = useParams();
@@ -34,7 +35,7 @@ export default function FarmerProfilePage() {
     return () => { cancelled = true; };
   }, [id]);
 
-  if (loading) return <PageWrapper><div className="min-h-[60vh] flex items-center justify-center text-sm text-gray-500">Loading farm profile...</div></PageWrapper>;
+  if (loading) return <PageWrapper><div className="min-h-[60vh] flex items-center justify-center"><Loader text="Loading farm profile..." /></div></PageWrapper>;
   if (error || !farmer) {
     return (
       <PageWrapper>
